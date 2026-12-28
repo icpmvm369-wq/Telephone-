@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ош Смарт — Смартфондор витринасы</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #111827;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .brand-name { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-dark { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-green { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-green:hover { background: var(--accent-hover); }
+    .hero {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .toolbar input, .toolbar select {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .toolbar input[type="search"] { flex: 1; min-width: 190px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stats-bar {
+      max-width: 1240px;
+      margin: 14px auto 12px;
+      padding: 0 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(17, 24, 39, 0.09); }
+    .phone-stage {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 14px 8px 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      min-height: 185px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .mem-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f3f4f6;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .model-title { font-size: 1.04rem; font-weight: 700; margin-top: 6px; cursor: pointer; }
+    .specs-short { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .swatches { display: flex; align-items: center; gap: 7px; margin-top: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px var(--primary); transform: scale(1.12); }
+    .color-label { font-size: 0.76rem; color: var(--muted); margin-left: 2px; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 1.1rem; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    .spec-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+    .spec-row { display: flex; justify-content: space-between; gap: 10px; }
+    .spec-row span:first-child { color: var(--muted); }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-ctrl button { padding: 4px 10px; border-radius: 8px; }
+    .note { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo">ОС</div>
+        <div>
+          <div class="brand-name" id="shopTitle">Ош Смарт</div>
+          <div class="brand-sub">50+ оригинал смартфон · Ош</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-green" id="openCartBtn">Себет (<span id="cartCount">0</span>)</button>
+        <button id="openAdminBtn">Админ</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Модел же эс издөө (мис. iPhone 16, Redmi, 256)..." />
+      <select id="sortSelect">
+        <option value="default">Тартип: баштапкы</option>
+        <option value="price-asc">Баасы: арзандан кымбатка</option>
+        <option value="price-desc">Баасы: кымбаттан арзанга</option>
+      </select>
+      <div class="tabs" id="brandTabs">
+        <div class="tab active" data-brand="all">Баары</div>
+        <div class="tab" data-brand="iPhone">iPhone</div>
+        <div class="tab" data-brand="Samsung">Samsung</div>
+        <div class="tab" data-brand="Redmi">Redmi / Xiaomi</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <span id="countInfo">Жүктөлүүдө...</span>
+    <span>Түсүн басып арка-алдын көрүңүз</span>
+  </div>
+
+  <main id="catalog" class="grid"></main>
+
+  <!-- Толук маалымат модал -->
+  <div id="detailModal" class="backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="detailTitle">Модел</h3>
+        <button onclick="closeModal('detailModal')">Жабуу</button>
+      </div>
+      <div id="detailBody" class="stack"></div>
+    </div>
+  </div>
+
+  <!-- Себет модал -->
+  <div id="cartModal" class="backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Себет</h3>
+        <button onclick="closeModal('cartModal')">Жабуу</button>
+      </div>
+      <div id="cartList"></div>
+      <div style="display:flex; justify-content:space-between; margin:14px 0; font-size:1.1rem; font-weight:800;">
+        <span>Жалпы:</span>
+        <span id="cartTotal">0 сом</span>
+      </div>
+      <div class="stack">
+        <div class="field">
+          <label>Аты-жөнүңүз</label>
+          <input id="custName" type="text" placeholder="Мисалы: Азамат" />
+        </div>
+        <div class="field">
+          <label>Дарек же комментарий (милдеттүү эмес)</label>
+          <input id="custAddr" type="text" placeholder="Ош шаары, ..." />
+        </div>
+        <button class="btn-green" id="sendWaBtn">WhatsApp аркылуу буйрутма берүү</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Админ модал -->
+  <div id="adminModal" class="backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Админ панели</h3>
+        <button onclick="closeModal('adminModal')">Жабуу</button>
+      </div>
+
+      <div id="adminLogin" class="stack">
+        <p class="note">Башкаруу үчүн PIN кодду жазыңыз (баштапкы: <strong>7997</strong>).</p>
+        <div class="field">
+          <label>PIN код</label>
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="****" />
+        </div>
+        <button class="btn-dark" id="loginBtn">Кирүү</button>
+      </div>
+
+      <div id="adminPanel" class="stack" style="display:none;">
+        <div class="field">
+          <label>Дүкөндүн аты</label>
+          <input id="admShopName" type="text" />
+        </div>
+        <div class="field">
+          <label>WhatsApp номери (эл аралык форматта, мис. 996700000000)</label>
+          <input id="admWaPhone" type="tel" />
+        </div>
+        <div class="field">
+          <label>Жаңы PIN код (өзгөртүү үчүн гана жазыңыз)</label>
+          <input id="admNewPin" type="password" inputmode="numeric" maxlength="8" placeholder="Өзгөртпөсөңүз бош калтырыңыз" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-green" id="saveSettingsBtn">Орнотууларды сактоо</button>
+          <button id="resetAllBtn">Баарын баштапкыга келтирүү</button>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--border); margin:8px 0;" />
+        <strong>Жаңы телефон кошуу</strong>
+        <div class="field">
+          <label>Бренд</label>
+          <select id="newBrand">
+            <option value="iPhone">iPhone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Redmi">Redmi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Моделдин аты</label>
+          <input id="newModel" type="text" placeholder="Мисалы: iPhone 16 Pro Max" />
+        </div>
+        <div class="field">
+          <label>Эс көлөмү</label>
+          <input id="newMem" type="text" placeholder="Мисалы: 256 ГБ" />
+        </div>
+        <div class="field">
+          <label>Түзүлүшү (экран / камера / батарея)</label>
+          <input id="newSpecs" type="text" placeholder="6.7″ OLED · 48 МП · 4685 мАч" />
+        </div>
+        <div class="field">
+          <label>Баасы (сом)</label>
+          <input id="newPrice" type="number" placeholder="95000" />
+        </div>
+        <button class="btn-dark" id="addProdBtn">Каталогго кошуу</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PALETTES = {
+      iPhonePro: [
+        { name: "Кара титан", hex: "#232528" },
+        { name: "Табигый титан", hex: "#9ca39e" },
+        { name: "Кум титан", hex: "#c8b39a" },
+        { name: "Ак титан", hex: "#e7e5e0" },
+        { name: "Көк титан", hex: "#3b4d63" }
+      ],
+      iPhoneStd: [
+        { name: "Кара", hex: "#1f2429" },
+        { name: "Ак", hex: "#f1f2f4" },
+        { name: "Көк", hex: "#5a8ec7" },
+        { name: "Кызгылт", hex: "#e8a8bd" },
+        { name: "Жашыл", hex: "#68a391" }
+      ],
+      SamsungS: [
+        { name: "Кара оникс", hex: "#222429" },
+        { name: "Боз титан", hex: "#7d8085" },
+        { name: "Күмүш көк", hex: "#9db0c4" },
+        { name: "Сары титан", hex: "#e0cf9b" },
+        { name: "Кочкул сыя", hex: "#4d455e" }
+      ],
+      SamsungA: [
+        { name: "Кара", hex: "#252930" },
+        { name: "Көк муз", hex: "#a7c3dc" },
+        { name: "Лимон", hex: "#d9e38c" },
+        { name: "Кызгылт көк", hex: "#b8a9cc" },
+        { name: "Ак", hex: "#edf0f2" }
+      ],
+      Redmi: [
+        { name: "Кара", hex: "#23262b" },
+        { name: "Токой жашыл", hex: "#4d6b5e" },
+        { name: "Көк асман", hex: "#5c8fb8" },
+        { name: "Күмүш", hex: "#c7ccd1" },
+        { name: "Кызгылт көк", hex: "#8e7ab5" }
+      ]
+    };
+
+    const RAW_MODELS = [
+      // iPhone (16 модел)
+      ["iPhone", "iPhone 16 Pro Max", "256 ГБ", 132000, "6.9″ OLED 120 Гц", "48+48+12 МП", "4685 мАч", "A18 Pro", "iPhonePro"],
+      ["iPhone", "iPhone 16 Pro", "256 ГБ", 114000, "6.3″ OLED 120 Гц", "48+48+12 МП", "3582 мАч", "A18 Pro", "iPhonePro"],
+      ["iPhone", "iPhone 16 Plus", "128 ГБ", 92000, "6.7″ OLED 60 Гц", "48+12 МП", "4674 мАч", "A18", "iPhoneStd"],
+      ["iPhone", "iPhone 16", "128 ГБ", 82000, "6.1″ OLED 60 Гц", "48+12 МП", "3561 мАч", "A18", "iPhoneStd"],
+      ["iPhone", "iPhone 15 Pro Max", "256 ГБ", 112000, "6.7″ OLED 120 Гц", "48+12+12 МП", "4441 мАч", "A17 Pro", "iPhonePro"],
+      ["iPhone", "iPhone 15 Pro", "128 ГБ", 94000, "6.1″ OLED 120 Гц", "48+12+12 МП", "3274 мАч", "A17 Pro", "iPhonePro"],
+      ["iPhone", "iPhone 15 Plus", "128 ГБ", 78000, "6.7″ OLED 60 Гц", "48+12 МП", "4383 мАч", "A16 Bionic", "iPhoneStd"],
+      ["iPhone", "iPhone 15", "128 ГБ", 69500, "6.1″ OLED 60 Гц", "48+12 МП", "3349 мАч", "A16 Bionic", "iPhoneStd"],
+      ["iPhone", "iPhone 14 Pro Max", "256 ГБ", 86000, "6.7″ OLED 120 Гц", "48+12+12 МП", "4323 мАч", "A16 Bionic", "iPhonePro"],
+      ["iPhone", "iPhone 14 Pro", "128 ГБ", 74000, "6.1″ OLED 120 Гц", "48+12+12 МП", "3200 мАч", "A16 Bionic", "iPhonePro"],
+      ["iPhone", "iPhone 14", "128 ГБ", 58500, "6.1″ OLED 60 Гц", "12+12 МП", "3279 мАч", "A15 Bionic", "iPhoneStd"],
+      ["iPhone", "iPhone 13 Pro Max", "256 ГБ", 66000, "6.7″ OLED 120 Гц", "12+12+12 МП", "4352 мАч", "A15 Bionic", "iPhonePro"],
+      ["iPhone", "iPhone 13 Pro", "128 ГБ", 56000, "6.1″ OLED 120 Гц", "12+12+12 МП", "3095 мАч", "A15 Bionic", "iPhonePro"],
+      ["iPhone", "iPhone 13", "128 ГБ", 49500, "6.1″ OLED 60 Гц", "12+12 МП", "3240 мАч", "A15 Bionic", "iPhoneStd"],
+      ["iPhone", "iPhone 12", "128 ГБ", 36000, "6.1″ OLED 60 Гц", "12+12 МП", "2815 мАч", "A14 Bionic", "iPhoneStd"],
+      ["iPhone", "iPhone 11", "128 ГБ", 29500, "6.1″ IPS 60 Гц", "12+12 МП", "3110 мАч", "A13 Bionic", "iPhoneStd"],
+
+      // Samsung (17 модел)
+      ["Samsung", "Galaxy S24 Ultra", "512 ГБ", 108000, "6.8″ AMOLED 120 Гц", "200+50+12+10 МП", "5000 мАч", "Snapdragon 8 Gen 3", "SamsungS"],
+      ["Samsung", "Galaxy S24+", "256 ГБ", 82000, "6.7″ AMOLED 120 Гц", "50+12+10 МП", "4900 мАч", "Exynos 2400", "SamsungS"],
+      ["Samsung", "Galaxy S24", "256 ГБ", 71000, "6.2″ AMOLED 120 Гц", "50+12+10 МП", "4000 мАч", "Exynos 2400", "SamsungS"],
+      ["Samsung", "Galaxy S24 FE", "256 ГБ", 56000, "6.7″ AMOLED 120 Гц", "50+12+8 МП", "4700 мАч", "Exynos 2400e", "SamsungS"],
+      ["Samsung", "Galaxy S23 Ultra", "256 ГБ", 79000, "6.8″ AMOLED 120 Гц", "200+12+10+10 МП", "5000 мАч", "Snapdragon 8 Gen 2", "SamsungS"],
+      ["Samsung", "Galaxy S23+", "256 ГБ", 62000, "6.6″ AMOLED 120 Гц", "50+12+10 МП", "4700 мАч", "Snapdragon 8 Gen 2", "SamsungS"],
+      ["Samsung", "Galaxy S23", "128 ГБ", 54000, "6.1″ AMOLED 120 Гц", "50+12+10 МП", "3900 мАч", "Snapdragon 8 Gen 2", "SamsungS"],
+      ["Samsung", "Galaxy S23 FE", "128 ГБ", 43500, "6.4″ AMOLED 120 Гц", "50+12+8 МП", "4500 мАч", "Exynos 2200", "SamsungS"],
+      ["Samsung", "Galaxy A55 5G", "256 ГБ", 35500, "6.6″ AMOLED 120 Гц", "50+12+5 МП", "5000 мАч", "Exynos 1480", "SamsungA"],
+      ["Samsung", "Galaxy A55 5G", "128 ГБ", 32000, "6.6″ AMOLED 120 Гц", "50+12+5 МП", "5000 мАч", "Exynos 1480", "SamsungA"],
+      ["Samsung", "Galaxy A54 5G", "128 ГБ", 28500, "6.4″ AMOLED 120 Гц", "50+12+5 МП", "5000 мАч", "Exynos 1380", "SamsungA"],
+      ["Samsung", "Galaxy A35 5G", "256 ГБ", 29000, "6.6″ AMOLED 120 Гц", "50+8+5 МП", "5000 мАч", "Exynos 1380", "SamsungA"],
+      ["Samsung", "Galaxy A35 5G", "128 ГБ", 25500, "6.6″ AMOLED 120 Гц", "50+8+5 МП", "5000 мАч", "Exynos 1380", "SamsungA"],
+      ["Samsung", "Galaxy A25 5G", "128 ГБ", 21500, "6.5″ AMOLED 120 Гц", "50+8+2 МП", "5000 мАч", "Exynos 1280", "SamsungA"],
+      ["Samsung", "Galaxy A16", "128 ГБ", 16800, "6.7″ AMOLED 90 Гц", "50+5+2 МП", "5000 мАч", "Helio G99", "SamsungA"],
+      ["Samsung", "Galaxy A15", "128 ГБ", 14900, "6.5″ AMOLED 90 Гц", "50+5+2 МП", "5000 мАч", "Helio G99", "SamsungA"],
+      ["Samsung", "Galaxy A06", "64 ГБ", 9900, "6.7″ PLS 60 Гц", "50+2 МП", "5000 мАч", "Helio G85", "SamsungA"],
+
+      // Redmi / Xiaomi (17 модел)
+      ["Redmi", "Xiaomi 14T Pro", "512 ГБ", 59000, "6.67″ AMOLED 144 Гц", "50+50+12 МП", "5000 мАч", "Dimensity 9300+", "Redmi"],
+      ["Redmi", "Xiaomi 14T", "256 ГБ", 46000, "6.67″ AMOLED 144 Гц", "50+50+12 МП", "5000 мАч", "Dimensity 8300 Ultra", "Redmi"],
+      ["Redmi", "Xiaomi 14", "256 ГБ", 68000, "6.36″ OLED 120 Гц", "50+50+50 МП", "4610 мАч", "Snapdragon 8 Gen 3", "Redmi"],
+      ["Redmi", "Redmi Note 14 Pro+", "512 ГБ", 38500, "6.67″ AMOLED 120 Гц", "200+8+2 МП", "5110 мАч", "Snapdragon 7s Gen 3", "Redmi"],
+      ["Redmi", "Redmi Note 14 Pro", "256 ГБ", 29500, "6.67″ AMOLED 120 Гц", "200+8+2 МП", "5500 мАч", "Helio G100 Ultra", "Redmi"],
+      ["Redmi", "Redmi Note 14", "256 ГБ", 21500, "6.67″ AMOLED 120 Гц", "108+2+2 МП", "5500 мАч", "Helio G99 Ultra", "Redmi"],
+      ["Redmi", "Redmi Note 13 Pro+", "512 ГБ", 34000, "6.67″ AMOLED 120 Гц", "200+8+2 МП", "5000 мАч", "Dimensity 7200 Ultra", "Redmi"],
+      ["Redmi", "Redmi Note 13 Pro", "256 ГБ", 24500, "6.67″ AMOLED 120 Гц", "200+8+2 МП", "5000 мАч", "Helio G99 Ultra", "Redmi"],
+      ["Redmi", "Redmi Note 13", "256 ГБ", 19200, "6.67″ AMOLED 120 Гц", "108+8+2 МП", "5000 мАч", "Snapdragon 685", "Redmi"],
+      ["Redmi", "Redmi Note 13", "128 ГБ", 16800, "6.67″ AMOLED 120 Гц", "108+8+2 МП", "5000 мАч", "Snapdragon 685", "Redmi"],
+      ["Redmi", "Poco X6 Pro", "512 ГБ", 31500, "6.67″ AMOLED 120 Гц", "64+8+2 МП", "5000 мАч", "Dimensity 8300 Ultra", "Redmi"],
+      ["Redmi", "Poco X6", "256 ГБ", 24000, "6.67″ AMOLED 120 Гц", "64+8+2 МП", "5100 мАч", "Snapdragon 7s Gen 2", "Redmi"],
+      ["Redmi", "Poco M6 Pro", "256 ГБ", 19500, "6.67″ AMOLED 120 Гц", "64+8+2 МП", "5000 мАч", "Helio G99 Ultra", "Redmi"],
+      ["Redmi", "Redmi 13", "256 ГБ", 15900, "6.79″ IPS 90 Гц", "108+2 МП", "5030 мАч", "Helio G91 Ultra", "Redmi"],
+      ["Redmi", "Redmi 13C", "128 ГБ", 12200, "6.74″ IPS 90 Гц", "50+2 МП", "5000 мАч", "Helio G85", "Redmi"],
+      ["Redmi", "Redmi 14C", "128 ГБ", 11800, "6.88″ IPS 120 Гц", "50+2 МП", "5160 мАч", "Helio G81 Ultra", "Redmi"],
+      ["Redmi", "Redmi A3", "64 ГБ", 7900, "6.71″ IPS 90 Гц", "8 МП", "5000 мАч", "Helio G36", "Redmi"]
+    ];
+
+    const DEFAULT_PRODUCTS = RAW_MODELS.map((r, i) => ({
+      id: i + 1,
+      brand: r[0],
+      model: r[1],
+      memory: r[2],
+      price: r[3],
+      screen: r[4],
+      camera: r[5],
+      battery: r[6],
+      chip: r[7],
+      palette: r[8]
+    }));
+
+    const STORE_KEY = "osh_smart_v2_50";
+    const defaultState = {
+      shopName: "Ош Смарт",
+      waPhone: "996700000000",
+      pin: "7997",
+      products: DEFAULT_PRODUCTS,
+      cart: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let activeBrand = "all";
+    let selectedColors = {};
+
+    function saveState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    }
+
+    function getColors(prod) {
+      return PALETTES[prod.palette] || PALETTES.Redmi;
+    }
+
+    function getColor(prod) {
+      const list = getColors(prod);
+      const idx = selectedColors[prod.id] || 0;
+      return list[idx] || list[0];
+    }
+
+    function formatSom(n) {
+      return Number(n || 0).toLocaleString("ru-RU") + " сом";
+    }
+
+    function phonePairSVG(prod, hexColor, size = "card") {
+      const w = size === "detail" ? 260 : 196;
+      const h = size === "detail" ? 210 : 162;
+      const darkBack = hexColor.toLowerCase();
+      const gradId = `g_${prod.id}_${size}_${hexColor.replace("#", "")}`;
+
+      let camBlock = "";
+      if (prod.brand === "Redmi") {
+        camBlock = `
+          <rect x="27" y="21" width="44" height="44" rx="11" fill="#18191c" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <circle cx="38" cy="32" r="8" fill="#090b0f" stroke="#2c313a" stroke-width="1.2"/>
+          <circle cx="38" cy="32" r="3" fill="#23324a"/>
+          <circle cx="60" cy="32" r="8" fill="#090b0f" stroke="#2c313a" stroke-width="1.2"/>
+          <circle cx="60" cy="32" r="3" fill="#23324a"/>
+          <circle cx="38" cy="54" r="8" fill="#090b0f" stroke="#2c313a" stroke-width="1.2"/>
+          <circle cx="38" cy="54" r="3" fill="#23324a"/>
+          <circle cx="60" cy="54" r="8" fill="#090b0f" stroke="#2c313a" stroke-width="1.2"/>
+          <circle cx="60" cy="54" r="2.6" fill="#3a3d42"/>
+        `;
+      } else if (prod.brand === "iPhone") {
+        const isPro = prod.palette === "iPhonePro";
+        camBlock = isPro
+          ? `
+            <rect x="27" y="21" width="41" height="41" rx="10" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <circle cx="38" cy="32" r="7.5" fill="#111317" stroke="#555" stroke-width="1.1"/>
+            <circle cx="38" cy="51" r="7.5" fill="#111317" stroke="#555" stroke-width="1.1"/>
+            <circle cx="56" cy="41.5" r="7.5" fill="#111317" stroke="#555" stroke-width="1.1"/>
+            <circle cx="56" cy="28" r="2.6" fill="#f3e5ab"/>
+          `
+          : `
+            <rect x="28" y="22" width="24" height="40" rx="10" fill="rgba(0,0,0,0.18)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            <circle cx="40" cy="33" r="6.8" fill="#111317" stroke="#555" stroke-width="1.1"/>
+            <circle cx="40" cy="51" r="6.8" fill="#111317" stroke="#555" stroke-width="1.1"/>
+          `;
+      } else {
+        camBlock = `
+          <circle cx="39" cy="30" r="6.8" fill="#121417" stroke="#666" stroke-width="1.2"/>
+          <circle cx="39" cy="47" r="6.8" fill="#121417" stroke="#666" stroke-width="1.2"/>
+          <circle cx="39" cy="64" r="6.8" fill="#121417" stroke="#666" stroke-width="1.2"/>
+          <circle cx="55" cy="38" r="2.5" fill="#f1e4b3"/>
+        `;
+      }
+
+      const topCutout = prod.brand === "iPhone"
+        ? `<rect x="114" y="18" width="24" height="6.5" rx="3.2" fill="#050608"/>`
+        : `<circle cx="126" cy="22" r="2.6" fill="#050608"/>`;
+
+      const brandText = prod.brand === "Redmi" ? "Xiaomi" : prod.brand;
+
+      return `
+        <svg viewBox="0 0 200 165" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1220"/>
+              <stop offset="48%" stop-color="#334155"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <rect x="18" y="10" width="84" height="145" rx="16" fill="${darkBack}" stroke="#111827" stroke-opacity="0.28" stroke-width="1.5"/>
+            <rect x="21" y="13" width="78" height="139" rx="14" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+            ${camBlock}
+            <text x="34" y="138" font-size="8" font-family="sans-serif" font-weight="600" fill="rgba(255,255,255,0.45)">${brandText}</text>
+          </g>
+          <g>
+            <rect x="78" y="10" width="96" height="146" rx="17" fill="#111317" stroke="${darkBack}" stroke-width="2.5"/>
+            <rect x="82" y="14" width="88" height="138" rx="14" fill="url(#${gradId})"/>
+            <path d="M82 110 Q125 65 170 40 L170 95 Q128 115 82 145 Z" fill="rgba(255,255,255,0.12)"/>
+            <path d="M108 152 Q128 100 170 80 L170 152 Z" fill="rgba(148,163,184,0.2)"/>
+            ${topCutout}
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      let list = state.products.filter(p => {
+        const okBrand = activeBrand === "all" || p.brand === activeBrand;
+        const text = `${p.brand} ${p.model} ${p.memory} ${p.screen} ${p.camera} ${p.chip}`.toLowerCase();
+        return okBrand && (!q || text.includes(q));
+      });
+
+      if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+
+      document.getElementById("countInfo").textContent = `Көрсөтүлдү: ${list.length} телефон`;
+
+      const catalog = document.getElementById("catalog");
+      catalog.innerHTML = list.map(p => {
+        const colors = getColors(p);
+        const curColor = getColor(p);
+        const curIdx = selectedColors[p.id] || 0;
+        return `
+          <article class="card">
+            <div>
+              <div class="phone-stage" onclick="openDetail(${p.id})">
+                ${phonePairSVG(p, curColor.hex, "card")}
+              </div>
+              <div class="card-top" style="margin-top:8px;">
+                <span class="badge">${p.brand}</span>
+                <span class="mem-badge">${p.memory}</span>
+              </div>
+              <div class="model-title" onclick="openDetail(${p.id})">${p.model}</div>
+              <div class="specs-short">${p.screen} · ${p.camera}</div>
+              <div class="swatches">
+                ${colors.map((c, idx) => `
+                  <span class="swatch ${idx === curIdx ? "active" : ""}" style="background:${c.hex}" title="${c.name}" onclick="selectColor(${p.id}, ${idx})"></span>
+                `).join("")}
+                <span class="color-label">${curColor.name}</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price">${formatSom(p.price)}</div>
+              <button class="btn-dark" onclick="addToCart(${p.id})">Алуу</button>
+            </div>
+          </article>
+        `;
+      }).join("") || `<p class="note">Сурам боюнча телефон табылган жок.</p>`;
+    }
+
+    function selectColor(prodId, colorIdx) {
+      selectedColors[prodId] = colorIdx;
+      renderCatalog();
+    }
+
+    function openDetail(prodId) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p) return;
+      const colors = getColors(p);
+      const curColor = getColor(p);
+      const curIdx = selectedColors[p.id] || 0;
+
+      document.getElementById("detailTitle").textContent = p.model;
+      document.getElementById("detailBody").innerHTML = `
+        <div class="phone-stage" style="cursor:default;">
+          ${phonePairSVG(p, curColor.hex, "detail")}
+        </div>
+        <div class="swatches" style="justify-content:center;">
+          ${colors.map((c, idx) => `
+            <span class="swatch ${idx === curIdx ? "active" : ""}" style="background:${c.hex}; width:28px; height:28px;" title="${c.name}" onclick="selectColor(${p.id}, ${idx}); openDetail(${p.id});"></span>
+          `).join("")}
+        </div>
+        <div style="text-align:center; font-size:0.88rem; color:#6b7280;">Тандалган түс: <strong>${curColor.name}</strong></div>
+        <div class="spec-box">
+          <div class="spec-row"><span>Бренд</span><strong>${p.brand}</strong></div>
+          <div class="spec-row"><span>Эс (память)</span><strong>${p.memory}</strong></div>
+          <div class="spec-row"><span>Экран</span><strong>${p.screen}</strong></div>
+          <div class="spec-row"><span>Камера</span><strong>${p.camera}</strong></div>
+          <div class="spec-row"><span>Батарея</span><strong>${p.battery}</strong></div>
+          <div class="spec-row"><span>Процессор</span><strong>${p.chip}</strong></div>
+          <div class="spec-row"><span>Баасы</span><strong>${formatSom(p.price)}</strong></div>
+        </div>
+        <button class="btn-green" onclick="addToCart(${p.id}); closeModal('detailModal');">Себетке кошуу</button>
+      `;
+      openModal("detailModal");
+    }
+
+    function addToCart(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const color = getColor(p).name;
+      const key = `${p.id}_${color}`;
+      const existing = state.cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ key, id: p.id, model: p.model, memory: p.memory, color, price: p.price, qty: 1 });
+      saveState();
+      updateCartBadge();
+    }
+
+    function changeQty(key, delta) {
+      const item = state.cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) state.cart = state.cart.filter(i => i.key !== key);
+      saveState();
+      renderCart();
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartList");
+      if (!state.cart.length) {
+        box.innerHTML = `<p class="note">Себет азырынча бош.</p>`;
+        document.getElementById("cartTotal").textContent = "0 сом";
+        return;
+      }
+      box.innerHTML = state.cart.map(i => `
+        <div class="cart-row">
+          <div>
+            <strong>${i.model}</strong> (${i.memory})
+            <div class="note">Түсү: ${i.color} · ${formatSom(i.price)}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty('${i.key}', -1)">-</button>
+            <span>${i.qty}</span>
+            <button onclick="changeQty('${i.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartTotal").textContent = formatSom(total);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    document.getElementById("sortSelect").addEventListener("change", renderCatalog);
+
+    document.querySelectorAll("#brandTabs .tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#brandTabs .tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeBrand = tab.dataset.brand;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      openModal("cartModal");
+    });
+
+    document.getElementById("sendWaBtn").addEventListener("click", () => {
+      if (!state.cart.length) return alert("Себет бош.");
+      const name = document.getElementById("custName").value.trim() || "Кардар";
+      const addr = document.getElementById("custAddr").value.trim();
+      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = state.cart.map(i => `• ${i.model} (${i.memory}, ${i.color}) x${i.qty} = ${formatSom(i.price * i.qty)}`);
+      const msg = `Саламатсызбы, ${state.shopName}!\nБуйрутма (${name}):\n${lines.join("\n")}${addr ? `\nДарек: ${addr}` : ""}\nЖалпы: ${formatSom(total)}`;
+      const phone = String(state.waPhone).replace(/\D/g, "");
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminLogin").style.display = "flex";
+      document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("pinInput").value = "";
+      openModal("adminModal");
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== String(state.pin)) return alert("PIN код туура эмес!");
+      document.getElementById("adminLogin").style.display = "none";
+      document.getElementById("adminPanel").style.display = "flex";
+      document.getElementById("admShopName").value = state.shopName;
+      document.getElementById("admWaPhone").value = state.waPhone;
+      document.getElementById("admNewPin").value = "";
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const nm = document.getElementById("admShopName").value.trim();
+      const wa = document.getElementById("admWaPhone").value.trim();
+      const np = document.getElementById("admNewPin").value.trim();
+      if (nm) state.shopName = nm;
+      if (wa) state.waPhone = wa;
+      if (np) state.pin = np;
+      saveState();
+      document.getElementById("shopTitle").textContent = state.shopName;
+      alert("Орнотуулар сакталды!");
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.products = structuredClone(DEFAULT_PRODUCTS);
+      saveState();
+      renderCatalog();
+      alert("50 телефон каталогу баштапкы абалына келтирилди.");
+    });
+
+    document.getElementById("addProdBtn").addEventListener("click", () => {
+      const brand = document.getElementById("newBrand").value;
+      const model = document.getElementById("newModel").value.trim();
+      const memory = document.getElementById("newMem").value.trim() || "128 ГБ";
+      const specs = document.getElementById("newSpecs").value.trim() || "6.6″ AMOLED · 50 МП · 5000 мАч";
+      const price = Number(document.getElementById("newPrice").value);
+      if (!model || !price) return alert("Модел менен баасын жазыңыз!");
+      const [screen = specs, camera = "50 МП", battery = "5000 мАч"] = specs.split("·").map(s => s.trim());
+      state.products.unshift({
+        id: Date.now(),
+        brand,
+        model,
+        memory,
+        price,
+        screen,
+        camera,
+        battery,
+        chip: "Заманбап процессор",
+        palette: brand === "iPhone" ? "iPhonePro" : brand === "Samsung" ? "SamsungA" : "Redmi"
+      });
+      saveState();
+      renderCatalog();
+      document.getElementById("newModel").value = "";
+      document.getElementById("newPrice").value = "";
+      alert("Жаңы телефон кошулду!");
+    });
+
+    document.getElementById("shopTitle").textContent = state.shopName;
+    renderCatalog();
+    updateCartBadge();
+  </script>
+</body>
+</html>
